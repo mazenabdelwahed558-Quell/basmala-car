@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BASMALA CAR | بسملة كار لخدمات النقل الفاخرة</title>
+
+  <!-- Google Font: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#070d18',
+              900: '#0b1321',
+              800: '#101a2b',
+              700: '#17253d',
+            },
+            gold: {
+              300: '#eed49b',
+              400: '#d7b36a',
+              500: '#c69a45',
+              600: '#a67d30',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0b1321;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      max-width: 145px;
+      border-radius: 8px;
+      object-fit: contain;
+      background-color: #070d18;
+      border: 1px solid rgba(198, 154, 69, 0.45);
+      padding: 2px;
+      display: block;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f3dca6 0%, #d7b36a 45%, #c69a45 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #e2bf78 0%, #c69a45 100%);
+      color: #0b1321;
+      transition: all 0.28s ease;
+    }
+
+    .gold-btn:hover {
+      background: linear-gradient(135deg, #f1d79e 0%, #d7b36a 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -6px rgba(198, 154, 69, 0.45);
+    }
+
+    .slide-fade {
+      animation: fadeSlide 0.45s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0.35; transform: scale(1.02); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="font-cairo antialiased selection:bg-gold-500 selection:text-navy-950">
+
+  <!-- Sticky Luxury Header -->
+  <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-gold-500/20 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 group shrink-0">
+        <img
+          src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='60' viewBox='0 0 180 60'%3E%3Crect width='180' height='60' rx='10' fill='%23070d18'/%3E%3Ctext x='90' y='37' text-anchor='middle' fill='%23d7b36a' font-family='Cairo,sans-serif' font-size='20' font-weight='800'%3EBASMALA CAR%3C/text%3E%3C/svg%3E"
+          alt="BASMALA CAR Logo"
+          class="brand-logo"
+          onerror="this.onerror=null; this.src='https://placehold.co/120x44/070d18/d7b36a?text=BASMALA+CAR';"
+        />
+        <div class="leading-tight">
+          <span class="block text-base sm:text-xl font-black tracking-wider gold-gradient-text">BASMALA CAR</span>
+          <span class="block text-[9px] sm:text-[10px] tracking-[0.16em] text-slate-400 font-semibold">بسملة كار • YOU ARE GOING TO ENJOY</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-300">
+        <a href="#home" class="hover:text-gold-400 transition-colors">الرئيسية</a>
+        <a href="#services" class="hover:text-gold-400 transition-colors">الخدمات</a>
+        <a href="#fleet" class="hover:text-gold-400 transition-colors">الأسطول</a>
+        <a href="#booking" class="hover:text-gold-400 transition-colors">احجز الآن</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="openAdminModal()"
+          class="px-4 py-2 rounded-lg border border-gold-500/70 text-gold-400 text-xs sm:text-sm font-bold hover:bg-gold-500 hover:text-navy-900 transition-all cursor-pointer"
+        >
+          الإدارة
+        </button>
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="md:hidden p-2 rounded-lg text-slate-300 hover:text-gold-400 border border-slate-700/80"
+          aria-label="فتح القائمة"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-navy-800 border-t border-gold-500/15 px-6 py-4 space-y-3 text-sm font-semibold text-slate-200">
+      <a href="#home" onclick="toggleMobileMenu()" class="block hover:text-gold-400">الرئيسية</a>
+      <a href="#services" onclick="toggleMobileMenu()" class="block hover:text-gold-400">الخدمات</a>
+      <a href="#fleet" onclick="toggleMobileMenu()" class="block hover:text-gold-400">الأسطول</a>
+      <a href="#booking" onclick="toggleMobileMenu()" class="block text-gold-400">احجز الآن</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative bg-navy-900 overflow-hidden border-b border-gold-500/15">
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-900/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+      <div class="lg:col-span-5 space-y-6 text-center lg:text-right">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+          BASMALA CAR • خدمة نقل VIP
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.2] text-white">
+          رحلاتك أفخم مع
+          <span class="block gold-gradient-text mt-2">بسملة كار</span>
+        </h1>
+
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+          استمتع بتجربة تنقل راقية ومريحة مع أحدث السيارات السيدان والعائلية والفان VIP، التزام تام بالمواعيد وسائقين محترفين لكل مشاويرك وسفرياتك.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+          <a href="#booking" class="gold-btn px-7 py-3.5 rounded-xl font-extrabold text-sm shadow-lg">احجز رحلتك</a>
+          <a href="#fleet" class="px-7 py-3.5 rounded-xl font-bold text-sm border border-gold-500/40 text-white hover:bg-gold-500/10 transition-all">شاهد الأسطول</a>
+        </div>
+
+        <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-slate-300 font-medium">
+          <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>سيارات حديثة ومكيفة</span>
+          <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>دقة في المواعيد</span>
+          <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>دعم 24/7</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="bg-navy-800/90 border border-gold-500/25 rounded-3xl p-3 sm:p-4 shadow-2xl">
+          <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-navy-950">
+            <img
+              id="heroSlideImg"
+              src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='560' viewBox='0 0 900 560'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1321'/%3E%3Cstop offset='100%25' stop-color='%2317253d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='560' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='828' height='488' rx='24' fill='none' stroke='%23c69a45' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='450' y='255' text-anchor='middle' fill='%23eed49b' font-family='Cairo,sans-serif' font-size='44' font-weight='800'%3EHyundai Elantra CN7%3C/text%3E%3Ctext x='450' y='315' text-anchor='middle' fill='%23cbd5e1' font-family='Cairo,sans-serif' font-size='28'%3E%D8%B3%D9%8A%D8%AF%D8%A7%D9%86 %D8%B9%D8%B5%D8%B1%D9%8A%D8%A9 • 4 %D8%B1%D9%83%D8%A7%D8%A8%3C/text%3E%3C/svg%3E"
+              alt="هيونداي إلنترا CN7"
+              onerror="this.onerror=null; this.src='https://placehold.co/1200x750/101a2b/d7b36a?text=Hyundai+Elantra+CN7';"
+              class="w-full h-full object-cover slide-fade"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/35 to-transparent"></div>
+
+            <span id="heroSlideCategory" class="absolute top-4 right-4 px-3.5 py-1 rounded-full bg-navy-950/85 backdrop-blur border border-gold-500/40 text-gold-400 text-xs font-bold">
+              سيدان عصرية
+            </span>
+
+            <button type="button" onclick="prevHeroSlide()" aria-label="السيارة السابقة" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-navy-950/80 hover:bg-gold-500 hover:text-navy-900 border border-gold-500/35 text-white flex items-center justify-center transition-all cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
+            </button>
+            <button type="button" onclick="nextHeroSlide()" aria-label="السيارة التالية" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-navy-950/80 hover:bg-gold-500 hover:text-navy-900 border border-gold-500/35 text-white flex items-center justify-center transition-all cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+
+            <div class="absolute bottom-0 inset-x-0 p-4 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <h2 id="heroSlideTitle" class="text-2xl sm:text-3xl font-black text-white">هيونداي إلنترا CN7</h2>
+                <p id="heroSlideDesc" class="text-xs sm:text-sm text-slate-200 mt-1">سيدان عصرية أنيقة مثالية للمشاوير الخاصة ورجال الأعمال</p>
+                <div id="heroSlideSpecs" class="flex flex-wrap gap-2 mt-3">
+                  <span class="px-2.5 py-1 rounded-md bg-white/10 backdrop-blur text-[11px] font-bold text-gold-300 border border-gold-500/20">4 ركاب</span>
+                  <span class="px-2.5 py-1 rounded-md bg-white/10 backdrop-blur text-[11px] font-bold text-gold-300 border border-gold-500/20">أوتوماتيك</span>
+                  <span class="px-2.5 py-1 rounded-md bg-white/10 backdrop-blur text-[11px] font-bold text-gold-300 border border-gold-500/20">تكييف</span>
+                </div>
+              </div>
+              <button type="button" id="heroSlideBookBtn" onclick="selectCarAndScroll('هيونداي إلنترا CN7')" class="gold-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap cursor-pointer">
+                احجز هذه السيارة
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 mt-3">
+            <button type="button" onclick="setHeroSlide(0)" id="thumb-0" class="text-right p-2.5 rounded-xl border border-gold-500 bg-navy-900 transition-all cursor-pointer flex items-center gap-2.5">
+              <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='560' viewBox='0 0 900 560'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1321'/%3E%3Cstop offset='100%25' stop-color='%2317253d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='560' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='828' height='488' rx='24' fill='none' stroke='%23c69a45' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='450' y='255' text-anchor='middle' fill='%23eed49b' font-family='Cairo,sans-serif' font-size='44' font-weight='800'%3EHyundai Elantra CN7%3C/text%3E%3Ctext x='450' y='315' text-anchor='middle' fill='%23cbd5e1' font-family='Cairo,sans-serif' font-size='28'%3E%D8%B3%D9%8A%D8%AF%D8%A7%D9%86 %D8%B9%D8%B5%D8%B1%D9%8A%D8%A9 • 4 %D8%B1%D9%83%D8%A7%D8%A8%3C/text%3E%3C/svg%3E" alt="CN7" onerror="this.onerror=null; this.src='https://placehold.co/120x80/101a2b/d7b36a?text=CN7';" class="w-12 h-9 rounded-lg object-cover shrink-0 hidden sm:block" />
+              <div class="min-w-0">
+                <span class="block text-[10px] text-gold-400 font-bold">01 • سيدان</span>
+                <span class="block text-xs font-extrabold text-white truncate">هيونداي CN7</span>
+              </div>
+            </button>
+
+            <button type="button" onclick="setHeroSlide(1)" id="thumb-1" class="text-right p-2.5 rounded-xl border border-white/10 bg-navy-900/50 hover:border-gold-500/40 transition-all cursor-pointer flex items-center gap-2.5">
+              <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='560' viewBox='0 0 900 560'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1321'/%3E%3Cstop offset='100%25' stop-color='%2317253d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='560' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='828' height='488' rx='24' fill='none' stroke='%23c69a45' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='450' y='255' text-anchor='middle' fill='%23eed49b' font-family='Cairo,sans-serif' font-size='44' font-weight='800'%3EMitsubishi Xpander%3C/text%3E%3Ctext x='450' y='315' text-anchor='middle' fill='%23cbd5e1' font-family='Cairo,sans-serif' font-size='28'%3E%D8%B9%D8%A7%D8%A6%D9%84%D9%8A%D8%A9 %D9%88%D8%A7%D8%B3%D8%B9%D8%A9 • 7 %D8%B1%D9%83%D8%A7%D8%A8%3C/text%3E%3C/svg%3E" alt="Xpander" onerror="this.onerror=null; this.src='https://placehold.co/120x80/101a2b/d7b36a?text=Xpander';" class="w-12 h-9 rounded-lg object-cover shrink-0 hidden sm:block" />
+              <div class="min-w-0">
+                <span class="block text-[10px] text-slate-400 font-bold">02 • عائلية</span>
+                <span class="block text-xs font-extrabold text-white truncate">إكسباندر</span>
+              </div>
+            </button>
+
+            <button type="button" onclick="setHeroSlide(2)" id="thumb-2" class="text-right p-2.5 rounded-xl border border-white/10 bg-navy-900/50 hover:border-gold-500/40 transition-all cursor-pointer flex items-center gap-2.5">
+              <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='560' viewBox='0 0 900 560'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1321'/%3E%3Cstop offset='100%25' stop-color='%2317253d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='560' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='828' height='488' rx='24' fill='none' stroke='%23c69a45' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='450' y='255' text-anchor='middle' fill='%23eed49b' font-family='Cairo,sans-serif' font-size='44' font-weight='800'%3EHyundai H1 VIP%3C/text%3E%3Ctext x='450' y='315' text-anchor='middle' fill='%23cbd5e1' font-family='Cairo,sans-serif' font-size='28'%3E%D9%81%D8%A7%D9%86 VIP • 9-11 %D8%B1%D8%A7%D9%83%D8%A8%3C/text%3E%3C/svg%3E" alt="H1" onerror="this.onerror=null; this.src='https://placehold.co/120x80/101a2b/d7b36a?text=H1';" class="w-12 h-9 rounded-lg object-cover shrink-0 hidden sm:block" />
+              <div class="min-w-0">
+                <span class="block text-[10px] text-slate-400 font-bold">03 • فان VIP</span>
+                <span class="block text-xs font-extrabold text-white truncate">هيونداي H1</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-center gap-2 mt-3">
+            <button type="button" onclick="setHeroSlide(0)" id="dot-0" class="w-7 h-1.5 rounded-full bg-gold-500 transition-all cursor-pointer" aria-label="الشريحة 1"></button>
+            <button type="button" onclick="setHeroSlide(1)" id="dot-1" class="w-2.5 h-1.5 rounded-full bg-white/25 transition-all cursor-pointer" aria-label="الشريحة 2"></button>
+            <button type="button" onclick="setHeroSlide(2)" id="dot-2" class="w-2.5 h-1.5 rounded-full bg-white/25 transition-all cursor-pointer" aria-label="الشريحة 3"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-16 sm:py-20 bg-navy-950 border-b border-gold-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold text-gold-400 tracking-wider">BASMALA CAR</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">خدمات بسملة كار</h2>
+        <p class="text-sm text-slate-400 mt-2">حلول تنقل مريحة واحترافية تناسب الأفراد والعائلات والمجموعات</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-navy-800/80 rounded-2xl p-7 border border-gold-500/20 hover:border-gold-400/60 transition-all">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-12 h-12 rounded-xl bg-navy-950 border border-gold-500/30 text-gold-400 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
+            </div>
+            <span class="text-2xl font-black text-gold-500/30">01</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">نقل خاص</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">مشاوير يومية وتوصيل مباشر بسيارات حديثة وسائقين محترفين مع التزام كامل بالموعد.</p>
+        </div>
+
+        <div class="bg-navy-800/80 rounded-2xl p-7 border border-gold-500/20 hover:border-gold-400/60 transition-all">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-12 h-12 rounded-xl bg-navy-950 border border-gold-500/30 text-gold-400 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            </div>
+            <span class="text-2xl font-black text-gold-500/30">02</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">رحلات عائلية ومطارات</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">استقبال وتوصيل من وإلى جميع المطارات ورحلات سفر عائلية بسيارات واسعة للأفراد والأمتعة.</p>
+        </div>
+
+        <div class="bg-navy-800/80 rounded-2xl p-7 border border-gold-500/20 hover:border-gold-400/60 transition-all">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-12 h-12 rounded-xl bg-navy-950 border border-gold-500/30 text-gold-400 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </div>
+            <span class="text-2xl font-black text-gold-500/30">03</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">حجز مسبق وتأكيد سريع</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">احجز سيارتك في ثوانٍ مع متابعة فورية وتأكيد سريع لجميع المواعيد والرحلات الطويلة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet Section -->
+  <section id="fleet" class="py-16 sm:py-20 bg-navy-900 border-b border-gold-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold text-gold-400 tracking-wider">أحدث السيارات</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">أسطول بسملة كار</h2>
+        <p class="text-sm text-slate-400 mt-2">اختر سيارتك واضغط على زر الحجز لتحديدها تلقائياً في نموذج الطلب</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <article class="bg-navy-800 rounded-2xl overflow-hidden border border-gold-500/20 hover:border-gold-400/60 shadow-xl transition-all flex flex-col">
+          <div class="relative h-56 overflow-hidden bg-navy-950">
+            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='560' viewBox='0 0 900 560'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1321'/%3E%3Cstop offset='100%25' stop-color='%2317253d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='560' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='828' height='488' rx='24' fill='none' stroke='%23c69a45' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='450' y='255' text-anchor='middle' fill='%23eed49b' font-family='Cairo,sans-serif' font-size='44' font-weight='800'%3EHyundai Elantra CN7%3C/text%3E%3Ctext x='450' y='315' text-anchor='middle' fill='%23cbd5e1' font-family='Cairo,sans-serif' font-size='28'%3E%D8%B3%D9%8A%D8%AF%D8%A7%D9%86 %D8%B9%D8%B5%D8%B1%D9%8A%D8%A9 • 4 %D8%B1%D9%83%D8%A7%D8%A8%3C/text%3E%3C/svg%3E" alt="هيونداي إلنترا CN7" onerror="this.onerror=null; this.src='https://placehold.co/900x560/101a2b/d7b36a?text=Hyundai+Elantra+CN7';" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-navy-950/85 text-gold-400 text-[11px] font-bold border border-gold-500/35">سيدان عصرية</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="text-xl font-black text-white">هيونداي إلنترا CN7</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">تصميم عصري وراحة مثالية للمشاوير الخاصة ورجال الأعمال داخل المدينة والسفر السريع.</p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 rounded-md bg-navy-950 text-gold-300 border border-gold-500/20 text-[11px] font-bold">4 ركاب</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-950 text-gold-300 border border-gold-500/20 text-[11px] font-bold">أوتوماتيك</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-950 text-gold-300 border border-gold-500/20 text-[11px] font-bold">تكييف</span>
+            </div>
+            <button type="button" onclick="selectCarAndScroll('هيونداي إلنترا CN7')" class="mt-6 w-full gold-btn py-3 rounded-xl text-sm font-extrabold cursor-pointer">احجز هذه السيارة</button>
+          </div>
+        </article>
+
+        <article class="bg-navy-800 rounded-2xl overflow-hidden border border-gold-500/20 hover:border-gold-400/60 shadow-xl transition-all flex flex-col">
+          <div class="relative h-56 overflow-hidden bg-navy-950">
+            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='560' viewBox='0 0 900 560'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1321'/%3E%3Cstop offset='100%25' stop-color='%2317253d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='560' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='828' height='488' rx='24' fill='none' stroke='%23c69a45' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='450' y='255' text-anchor='middle' fill='%23eed49b' font-family='Cairo,sans-serif' font-size='44' font-weight='800'%3EMitsubishi Xpander%3C/text%3E%3Ctext x='450' y='315' text-anchor='middle' fill='%23cbd5e1' font-family='Cairo,sans-serif' font-size='28'%3E%D8%B9%D8%A7%D8%A6%D9%84%D9%8A%D8%A9 %D9%88%D8%A7%D8%B3%D8%B9%D8%A9 • 7 %D8%B1%D9%83%D8%A7%D8%A8%3C/text%3E%3C/svg%3E" alt="ميتسوبيشي إكسباندر" onerror="this.onerror=null; this.src='https://placehold.co/900x560/101a2b/d7b36a?text=Mitsubishi+Xpander';" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-navy-950/85 text-gold-400 text-[11px] font-bold border border-gold-500/35">عائلية واسعة • 7 راكب</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="text-xl font-black text-white">ميتسوبيشي إكسباندر</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">عائلية واسعة تتسع لـ 7 ركاب بمساحة ممتازة للأمتعة وراحة عالية في الرحلات اليومية والسفر.</p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 rounded-md bg-navy-950 text-gold-300 border border-gold-500/20 text-[11px] font-bold">7 ركاب</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-950 text-gold-300 border border-gold-500/20 text-[11px] font-bold">أوتوماتيك</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-950 text-gold-300 border border-gold-500/20 text-[11px] font-bold">تكييف مركزي</span>
+            </div>
+            <button type="button" onclick="selectCarAndScroll('ميتسوبيشي إكسباندر')" class="mt-6 w-full gold-btn py-3 rounded-xl text-sm font-extrabold cursor-pointer">احجز هذه السيارة</button>
+          </div>
+        </article>
+
+        <article class="bg-navy-800 rounded-2xl overflow-hidden border border-gold-500/20 hover:border-gold-400/60 shadow-xl transition-all flex flex-col">
+          <div class="relative h-56 overflow-hidden bg-navy-950">
+            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='560' viewBox='0 0 900 560'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1321'/%3E%3Cstop offset='100%25' stop-color='%2317253d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='560' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='828' height='488' rx='24' fill='none' stroke='%23c69a45' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='450' y='255' text-anchor='middle' fill='%23eed49b' font-family='Cairo,sans-serif' font-size='44' font-weight='800'%3EHyundai H1 VIP%3C/text%3E%3Ctext x='450' y='315' text-anchor='middle' fill='%23cbd5e1' font-family='Cairo,sans-serif' font-size='28'%3E%D9%81%D8%A7%D9%86 VIP • 9-11 %D8%B1%D8%A7%D9%83%D8%A8%3C/text%3E%3C/svg%3E" alt="هيونداي H1" onerror="this.onerror=null; this.src='https://placehold.co/900x560/101a2b/d7b36a?text=Hyundai+H1';" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-navy-950/85 text-gold-400 text-[11px] font-bold border border-gold-500/35">فان VIP • مجموعات</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="text-xl font-black text-white">هيونداي H1</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">فان VIP فاخرة للمجموعات والسفر واستقبال المطارات بأعلى مستوى من الرحابة والفخامة.</p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 rounded-md bg-navy-950 text-gold-300 border border-gold-500/20 text-[11px] font-bold">9-11 راكب</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-950 text-gold-300 border border-gold-500/20 text-[11px] font-bold">أوتوماتيك</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-950 text-gold-300 border border-gold-500/20 text-[11px] font-bold">تكييف مركزي</span>
+            </div>
+            <button type="button" onclick="selectCarAndScroll('هيونداي H1')" class="mt-6 w-full gold-btn py-3 rounded-xl text-sm font-extrabold cursor-pointer">احجز هذه السيارة</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="py-16 sm:py-24 bg-navy-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-5 space-y-5">
+        <span class="text-xs font-extrabold text-gold-400 tracking-wider">حجز سريع ومؤكد</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight">احجز رحلتك مع بسملة كار</h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          أدخل تفاصيل رحلتك في النموذج وسيتم تجهيز طلبك وإرساله مباشرة إلى واتساب الإدارة على الرقم <strong>01094674034</strong>.
+        </p>
+        <div class="p-5 rounded-2xl bg-navy-800/80 border-r-4 border-gold-500 text-xs sm:text-sm text-slate-200 leading-relaxed space-y-2">
+          <p>• يرجى التأكد من صحة رقم الهاتف لتأكيد الموعد.</p>
+          <p>• يمكنك اختيار السيارة مباشرة من قسم الأسطول أو من القائمة.</p>
+          <p>• متاح الدفع كاش أو تحويل إلكتروني.</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-navy-800 border border-gold-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-gold-500/15">
+          <h3 class="text-xl font-black text-white">نموذج الحجز</h3>
+          <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 text-xs font-bold border border-gold-500/30">واتساب مباشر</span>
+        </div>
+
+        <form id="bookingForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-bold text-gold-300 mb-1.5 block">الاسم</span>
+              <input type="text" name="customer_name" required placeholder="الاسم بالكامل" class="w-full px-4 py-3 rounded-xl border border-gold-500/25 bg-navy-950 text-white placeholder-slate-500 text-sm focus:border-gold-400 outline-none transition-all" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-bold text-gold-300 mb-1.5 block">رقم الهاتف</span>
+              <input type="tel" name="phone" required placeholder="01xxxxxxxxx" class="w-full px-4 py-3 rounded-xl border border-gold-500/25 bg-navy-950 text-white placeholder-slate-500 text-sm focus:border-gold-400 outline-none transition-all" />
+            </label>
+          </div>
+
+          <label class="block">
+            <span class="text-xs font-bold text-gold-300 mb-1.5 block">نوع السيارة</span>
+            <select id="carSelect" name="car_type" required class="w-full px-4 py-3 rounded-xl border border-gold-500/25 bg-navy-950 text-white text-sm font-semibold focus:border-gold-400 outline-none transition-all">
+              <option value="هيونداي إلنترا CN7">هيونداي إلنترا CN7 (سيدان عصرية)</option>
+              <option value="ميتسوبيشي إكسباندر">ميتسوبيشي إكسباندر (عائلية واسعة 7 راكب)</option>
+              <option value="هيونداي H1">هيونداي H1 (فان VIP للمجموعات والسفر)</option>
+            </select>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-bold text-gold-300 mb-1.5 block">نقطة التحرك</span>
+              <input type="text" name="pickup" required placeholder="المدينة أو العنوان" class="w-full px-4 py-3 rounded-xl border border-gold-500/25 bg-navy-950 text-white placeholder-slate-500 text-sm focus:border-gold-400 outline-none transition-all" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-bold text-gold-300 mb-1.5 block">الوجهة</span>
+              <input type="text" name="destination" required placeholder="المدينة أو المطار" class="w-full px-4 py-3 rounded-xl border border-gold-500/25 bg-navy-950 text-white placeholder-slate-500 text-sm focus:border-gold-400 outline-none transition-all" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-bold text-gold-300 mb-1.5 block">التاريخ</span>
+              <input type="date" name="trip_date" required class="w-full px-4 py-3 rounded-xl border border-gold-500/25 bg-navy-950 text-white text-sm focus:border-gold-400 outline-none transition-all" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-bold text-gold-300 mb-1.5 block">الوقت</span>
+              <input type="time" name="trip_time" required class="w-full px-4 py-3 rounded-xl border border-gold-500/25 bg-navy-950 text-white text-sm focus:border-gold-400 outline-none transition-all" />
+            </label>
+          </div>
+
+          <label class="block">
+            <span class="text-xs font-bold text-gold-300 mb-1.5 block">ملاحظات</span>
+            <textarea name="notes" rows="3" placeholder="أي تفاصيل إضافية مثل عدد الحقائب أو طلبات خاصة..." class="w-full px-4 py-3 rounded-xl border border-gold-500/25 bg-navy-950 text-white placeholder-slate-500 text-sm focus:border-gold-400 outline-none transition-all"></textarea>
+          </label>
+
+          <button type="submit" class="w-full gold-btn py-3.5 rounded-xl text-sm font-black shadow-lg cursor-pointer mt-2">
+            إرسال طلب الحجز عبر واتساب
+          </button>
+        </form>
+
+        <div id="bookingSuccess" class="hidden mt-5 p-5 rounded-2xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-100">
+          <div class="flex items-center gap-2 font-extrabold text-sm mb-2 text-emerald-300">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+            تم تجهيز طلب الحجز وتحويلك إلى واتساب!
+          </div>
+          <div id="bookingSummary" class="text-xs leading-relaxed space-y-1 text-emerald-100/90"></div>
+          <a id="whatsappDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center mt-3 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs transition-all">
+            فتح واتساب يدوياً إذا لم يفتح تلقائياً
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy-900 text-slate-400 border-t border-gold-500/20 pb-14 sm:pb-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='60' viewBox='0 0 180 60'%3E%3Crect width='180' height='60' rx='10' fill='%23070d18'/%3E%3Ctext x='90' y='37' text-anchor='middle' fill='%23d7b36a' font-family='Cairo,sans-serif' font-size='20' font-weight='800'%3EBASMALA CAR%3C/text%3E%3C/svg%3E" alt="BASMALA CAR Logo" class="brand-logo" onerror="this.onerror=null; this.src='https://placehold.co/120x44/070d18/d7b36a?text=BASMALA+CAR';" />
+        <span class="font-black text-white tracking-wider text-sm">BASMALA CAR • بسملة كار</span>
+      </div>
+      <div class="flex items-center gap-5 text-xs font-semibold">
+        <a href="#home" class="hover:text-gold-400 transition-colors">الرئيسية</a>
+        <a href="#services" class="hover:text-gold-400 transition-colors">الخدمات</a>
+        <a href="#fleet" class="hover:text-gold-400 transition-colors">الأسطول</a>
+        <a href="#booking" class="hover:text-gold-400 transition-colors">احجز الآن</a>
+      </div>
+      <p class="text-xs text-slate-500">جميع الحقوق محفوظة © 2026 <span class="text-gold-400 font-bold">BASMALA CAR</span></p>
+    </div>
+    <div class="border-t border-gold-500/15 py-3 text-center bg-navy-950/90">
+      <p class="text-xs font-semibold text-slate-300">
+        تم التصميم والتطوير بواسطة <span class="text-gold-400 font-bold">م/ مازن أحمد عبدالواحد</span>
+      </p>
+    </div>
+  </footer>
+
+  <div class="fixed bottom-3 left-3 z-40 px-3.5 py-1.5 rounded-full bg-navy-950/90 backdrop-blur-md border border-gold-500/40 shadow-2xl pointer-events-none">
+    <span class="text-[11px] font-semibold text-slate-200 whitespace-nowrap">
+      تم التصميم والتطوير بواسطة <span class="text-gold-400 font-bold">م/ مازن أحمد عبدالواحد</span>
+    </span>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-navy-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-navy-800 border border-gold-500/35 rounded-3xl w-full max-w-md p-7 shadow-2xl relative">
+      <button type="button" onclick="closeAdminModal()" aria-label="إغلاق" class="absolute left-5 top-5 text-slate-400 hover:text-gold-400 text-2xl leading-none cursor-pointer">&times;</button>
+      <div class="mb-6">
+        <span class="text-xs font-extrabold text-gold-400 tracking-wider">BASMALA CAR • بسملة كار</span>
+        <h3 class="text-2xl font-black text-white mt-1">دخول الإدارة</h3>
+        <p class="text-xs text-slate-400 mt-1">لوحة متابعة الحجوزات والأسطول</p>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <label class="block">
+          <span class="text-xs font-bold text-gold-300 mb-1.5 block">البريد الإلكتروني</span>
+          <input type="email" required placeholder="admin@basmalacar.com" class="w-full px-4 py-3 rounded-xl border border-gold-500/25 bg-navy-950 text-white placeholder-slate-500 text-sm focus:border-gold-400 outline-none" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-bold text-gold-300 mb-1.5 block">كلمة المرور</span>
+          <input type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-gold-500/25 bg-navy-950 text-white placeholder-slate-500 text-sm focus:border-gold-400 outline-none" />
+        </label>
+        <button type="submit" class="w-full gold-btn py-3 rounded-xl text-sm font-black cursor-pointer">تسجيل الدخول</button>
+      </form>
+      <div id="adminMsg" class="hidden mt-4 p-3 rounded-xl bg-gold-500/15 border border-gold-500/35 text-gold-300 text-xs text-center font-semibold">
+        تم إرسال بيانات الدخول (وضع المعاينة التجريبي).
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = '201094674034';
+
+    const heroSlides = [
+      { title: 'هيونداي إلنترا CN7', category: 'سيدان عصرية', desc: 'سيدان عصرية أنيقة مثالية للمشاوير الخاصة ورجال الأعمال', specs: ['4 ركاب', 'أوتوماتيك', 'تكييف'], img: 'data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='560' viewBox='0 0 900 560'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1321'/%3E%3Cstop offset='100%25' stop-color='%2317253d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='560' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='828' height='488' rx='24' fill='none' stroke='%23c69a45' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='450' y='255' text-anchor='middle' fill='%23eed49b' font-family='Cairo,sans-serif' font-size='44' font-weight='800'%3EHyundai Elantra CN7%3C/text%3E%3Ctext x='450' y='315' text-anchor='middle' fill='%23cbd5e1' font-family='Cairo,sans-serif' font-size='28'%3E%D8%B3%D9%8A%D8%AF%D8%A7%D9%86 %D8%B9%D8%B5%D8%B1%D9%8A%D8%A9 • 4 %D8%B1%D9%83%D8%A7%D8%A8%3C/text%3E%3C/svg%3E', fallback: 'https://placehold.co/1200x750/101a2b/d7b36a?text=Hyundai+Elantra+CN7' },
+      { title: 'ميتسوبيشي إكسباندر', category: 'عائلية واسعة 7 راكب', desc: 'عائلية واسعة مريحة لـ 7 ركاب بمساحة ممتازة للسفر والأمتعة', specs: ['7 ركاب', 'أوتوماتيك', 'تكييف مركزي'], img: 'data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='560' viewBox='0 0 900 560'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1321'/%3E%3Cstop offset='100%25' stop-color='%2317253d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='560' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='828' height='488' rx='24' fill='none' stroke='%23c69a45' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='450' y='255' text-anchor='middle' fill='%23eed49b' font-family='Cairo,sans-serif' font-size='44' font-weight='800'%3EMitsubishi Xpander%3C/text%3E%3Ctext x='450' y='315' text-anchor='middle' fill='%23cbd5e1' font-family='Cairo,sans-serif' font-size='28'%3E%D8%B9%D8%A7%D8%A6%D9%84%D9%8A%D8%A9 %D9%88%D8%A7%D8%B3%D8%B9%D8%A9 • 7 %D8%B1%D9%83%D8%A7%D8%A8%3C/text%3E%3C/svg%3E', fallback: 'https://placehold.co/1200x750/101a2b/d7b36a?text=Mitsubishi+Xpander' },
+      { title: 'هيونداي H1', category: 'فان VIP للمجموعات والسفر', desc: 'فان VIP فاخرة للمجموعات الكبيرة والرحلات واستقبال المطارات', specs: ['9-11 راكب', 'أوتوماتيك', 'تكييف مركزي'], img: 'data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='560' viewBox='0 0 900 560'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1321'/%3E%3Cstop offset='100%25' stop-color='%2317253d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='560' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='828' height='488' rx='24' fill='none' stroke='%23c69a45' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='450' y='255' text-anchor='middle' fill='%23eed49b' font-family='Cairo,sans-serif' font-size='44' font-weight='800'%3EHyundai H1 VIP%3C/text%3E%3Ctext x='450' y='315' text-anchor='middle' fill='%23cbd5e1' font-family='Cairo,sans-serif' font-size='28'%3E%D9%81%D8%A7%D9%86 VIP • 9-11 %D8%B1%D8%A7%D9%83%D8%A8%3C/text%3E%3C/svg%3E', fallback: 'https://placehold.co/1200x750/101a2b/d7b36a?text=Hyundai+H1' },
+    ];
+
+    let currentSlide = 0;
+
+    function setHeroSlide(index) {
+      currentSlide = index;
+      const slide = heroSlides[index];
+      const img = document.getElementById('heroSlideImg');
+      img.classList.remove('slide-fade');
+      void img.offsetWidth;
+      img.onerror = function () { this.onerror = null; this.src = slide.fallback; };
+      img.src = slide.img;
+      img.alt = slide.title;
+      img.classList.add('slide-fade');
+
+      document.getElementById('heroSlideTitle').textContent = slide.title;
+      document.getElementById('heroSlideCategory').textContent = slide.category;
+      document.getElementById('heroSlideDesc').textContent = slide.desc;
+
+      document.getElementById('heroSlideSpecs').innerHTML = slide.specs
+        .map((spec) => `<span class="px-2.5 py-1 rounded-md bg-white/10 backdrop-blur text-[11px] font-bold text-gold-300 border border-gold-500/20">${spec}</span>`)
+        .join('');
+
+      document.getElementById('heroSlideBookBtn').setAttribute('onclick', `selectCarAndScroll('${slide.title}')`);
+
+      for (let i = 0; i < heroSlides.length; i++) {
+        const thumb = document.getElementById(`thumb-${i}`);
+        const dot = document.getElementById(`dot-${i}`);
+        if (i === index) {
+          thumb.classList.add('border-gold-500', 'bg-navy-900');
+          thumb.classList.remove('border-white/10', 'bg-navy-900/50');
+          dot.classList.add('w-7', 'bg-gold-500');
+          dot.classList.remove('w-2.5', 'bg-white/25');
+        } else {
+          thumb.classList.remove('border-gold-500', 'bg-navy-900');
+          thumb.classList.add('border-white/10', 'bg-navy-900/50');
+          dot.classList.remove('w-7', 'bg-gold-500');
+          dot.classList.add('w-2.5', 'bg-white/25');
+        }
+      }
+    }
+
+    function nextHeroSlide() { setHeroSlide((currentSlide + 1) % heroSlides.length); }
+    function prevHeroSlide() { setHeroSlide((currentSlide - 1 + heroSlides.length) % heroSlides.length); }
+
+    function selectCarAndScroll(carName) {
+      const select = document.getElementById('carSelect');
+      if (select) select.value = carName;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
+
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const data = new FormData(e.target);
+
+      const booking = {
+        customer_name: (data.get('customer_name') || '').toString().trim(),
+        phone: (data.get('phone') || '').toString().trim(),
+        car_type: (data.get('car_type') || '').toString().trim(),
+        pickup: (data.get('pickup') || '').toString().trim(),
+        destination: (data.get('destination') || '').toString().trim(),
+        trip_date: (data.get('trip_date') || '').toString().trim(),
+        trip_time: (data.get('trip_time') || '').toString().trim(),
+        notes: (data.get('notes') || '').toString().trim(),
+        createdAt: new Date().toISOString(),
+      };
+
+      const saved = JSON.parse(localStorage.getItem('basmala_bookings') || '[]');
+      saved.push(booking);
+      localStorage.setItem('basmala_bookings', JSON.stringify(saved));
+
+      const message =
+        `طلب حجز جديد - بسملة كار (BASMALA CAR)\n` +
+        `الاسم: ${booking.customer_name}\n` +
+        `رقم الهاتف: ${booking.phone}\n` +
+        `السيارة: ${booking.car_type}\n` +
+        `نقطة التحرك: ${booking.pickup}\n` +
+        `الوجهة: ${booking.destination}\n` +
+        `التاريخ: ${booking.trip_date}\n` +
+        `الوقت: ${booking.trip_time}` +
+        (booking.notes ? `\nملاحظات: ${booking.notes}` : '');
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+      document.getElementById('bookingSummary').innerHTML = `
+        <p><strong>العميل:</strong> ${booking.customer_name}</p>
+        <p><strong>السيارة المختارة:</strong> ${booking.car_type}</p>
+        <p><strong>المسار:</strong> من ${booking.pickup} إلى ${booking.destination}</p>
+        <p><strong>الموعد:</strong> ${booking.trip_date} الساعة ${booking.trip_time}</p>
+        <p><strong>رقم الإدارة المستلم:</strong> 01094674034</p>
+      `;
+      document.getElementById('whatsappDirectLink').href = whatsappUrl;
+      document.getElementById('bookingSuccess').classList.remove('hidden');
+
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      e.target.reset();
+    });
+
+    function openAdminModal() { document.getElementById('adminModal').classList.remove('hidden'); }
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+      document.getElementById('adminMsg').classList.add('hidden');
+    }
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      document.getElementById('adminMsg').classList.remove('hidden');
+    }
+
+    setInterval(nextHeroSlide, 5000);
+  </script>
+</body>
+</html>
